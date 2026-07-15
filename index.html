@@ -1,0 +1,366 @@
+<!DOCTYPE html>
+<html lang="hi">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>7 Din Mein Pyaar — Live Course</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Fraunces:ital,opsz,wght@0,9..144,300;0,9..144,500;0,9..144,600;1,9..144,500;1,9..144,600&family=Manrope:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+<style>
+  :root{
+    --wine: #2B0A14;
+    --wine-deep: #1C060D;
+    --cream: #FBF3E9;
+    --rose: #E85C6B;
+    --rose-soft: #F2A0A9;
+    --gold: #C9A24B;
+    --ink: #241119;
+    --line: rgba(251,243,233,0.14);
+  }
+  *{box-sizing:border-box; margin:0; padding:0;}
+  html{scroll-behavior:smooth;}
+  body{
+    background:var(--wine);
+    color:var(--cream);
+    font-family:'Manrope', sans-serif;
+    overflow-x:hidden;
+  }
+  h1,h2,h3, .serif{ font-family:'Fraunces', serif; }
+  a{color:inherit;}
+  img{max-width:100%; display:block;}
+
+  .wrap{ max-width:1080px; margin:0 auto; padding:0 24px; }
+
+  /* NAV */
+  nav{
+    position:sticky; top:0; z-index:50;
+    background:rgba(28,6,13,0.85);
+    backdrop-filter: blur(10px);
+    border-bottom:1px solid var(--line);
+  }
+  nav .wrap{ display:flex; align-items:center; justify-content:space-between; height:68px; }
+  .brand{ font-family:'Fraunces', serif; font-style:italic; font-weight:600; font-size:1.3rem; letter-spacing:0.3px; }
+  .brand span{ color:var(--rose-soft); }
+  .nav-cta{
+    background:var(--rose); color:var(--cream); border:none;
+    padding:10px 20px; border-radius:100px; font-weight:700; font-size:0.9rem;
+    cursor:pointer; letter-spacing:0.2px;
+  }
+
+  /* HERO */
+  .hero{
+    padding:90px 0 60px;
+    position:relative;
+  }
+  .hero::before{
+    content:"";
+    position:absolute; top:-120px; right:-160px;
+    width:480px; height:480px; border-radius:50%;
+    background: radial-gradient(circle, rgba(232,92,107,0.35), transparent 70%);
+    pointer-events:none;
+  }
+  .eyebrow{
+    display:inline-flex; align-items:center; gap:8px;
+    font-size:0.78rem; letter-spacing:1.6px; text-transform:uppercase;
+    color:var(--gold); font-weight:700; margin-bottom:22px;
+  }
+  .eyebrow::before{ content:"♥"; font-size:0.9rem; }
+  .hero h1{
+    font-size:clamp(2.4rem, 6vw, 4.2rem);
+    line-height:1.05;
+    font-weight:600;
+    max-width:820px;
+  }
+  .hero h1 em{
+    font-style:italic; color:var(--rose-soft); font-weight:500;
+  }
+  .hero p.lede{
+    margin-top:24px; font-size:1.15rem; line-height:1.6;
+    color:rgba(251,243,233,0.82); max-width:560px;
+  }
+  .hero-actions{ margin-top:36px; display:flex; gap:16px; flex-wrap:wrap; align-items:center; }
+  .btn-primary{
+    background:var(--rose); color:var(--cream); border:none;
+    padding:16px 30px; border-radius:100px; font-weight:800; font-size:1rem;
+    cursor:pointer; box-shadow:0 8px 24px rgba(232,92,107,0.35);
+    animation: pulse 2.4s infinite;
+  }
+  @media (prefers-reduced-motion: reduce){ .btn-primary{ animation:none; } }
+  @keyframes pulse{
+    0%,100%{ box-shadow:0 8px 24px rgba(232,92,107,0.35); }
+    50%{ box-shadow:0 8px 30px rgba(232,92,107,0.6); }
+  }
+  .btn-ghost{
+    background:transparent; color:var(--cream); border:1px solid var(--line);
+    padding:15px 26px; border-radius:100px; font-weight:600; font-size:0.95rem;
+  }
+  .trust-line{ margin-top:34px; font-size:0.85rem; color:rgba(251,243,233,0.55); }
+
+  /* STATS STRIP */
+  .stats{
+    border-top:1px solid var(--line); border-bottom:1px solid var(--line);
+    padding:28px 0; margin-top:70px;
+  }
+  .stats .wrap{ display:flex; justify-content:space-between; flex-wrap:wrap; gap:24px; }
+  .stat b{ font-family:'Fraunces', serif; font-size:1.8rem; color:var(--rose-soft); display:block; }
+  .stat span{ font-size:0.8rem; color:rgba(251,243,233,0.6); text-transform:uppercase; letter-spacing:1px; }
+
+  /* SECTION LABEL */
+  .section{ padding:90px 0; }
+  .section-head{ max-width:640px; margin-bottom:52px; }
+  .section-head .tag{ color:var(--gold); font-weight:700; font-size:0.78rem; text-transform:uppercase; letter-spacing:1.6px; }
+  .section-head h2{ font-size:clamp(1.8rem, 4vw, 2.6rem); margin-top:12px; font-weight:600; }
+  .section-head p{ margin-top:14px; color:rgba(251,243,233,0.75); line-height:1.6; }
+
+  /* 7 DAY STRIP — signature element */
+  .day-strip{
+    display:grid; grid-template-columns:repeat(7, 1fr); gap:10px;
+  }
+  .day-card{
+    background:var(--wine-deep); border:1px solid var(--line); border-radius:16px;
+    padding:20px 14px; min-height:210px;
+    display:flex; flex-direction:column; justify-content:space-between;
+    opacity:0; transform:translateY(24px);
+    transition: opacity 0.6s ease, transform 0.6s ease, border-color 0.3s ease;
+  }
+  .day-card.in{ opacity:1; transform:translateY(0); }
+  .day-card:hover{ border-color:var(--rose); }
+  .day-card .num{ font-family:'Fraunces', serif; font-style:italic; color:var(--rose-soft); font-size:1.6rem; }
+  .day-card .label{ font-weight:700; font-size:0.92rem; margin-top:10px; line-height:1.3; }
+  .day-card .desc{ font-size:0.78rem; color:rgba(251,243,233,0.6); margin-top:8px; line-height:1.4; }
+  @media (max-width:900px){
+    .day-strip{ grid-template-columns:repeat(4, 1fr); }
+  }
+  @media (max-width:560px){
+    .day-strip{ grid-template-columns:repeat(2, 1fr); }
+  }
+
+  /* HOW IT WORKS CARDS */
+  .grid3{ display:grid; grid-template-columns:repeat(3,1fr); gap:22px; }
+  @media (max-width:820px){ .grid3{ grid-template-columns:1fr; } }
+  .feature{
+    background:linear-gradient(180deg, rgba(251,243,233,0.05), transparent);
+    border:1px solid var(--line); border-radius:20px; padding:30px;
+  }
+  .feature .ico{
+    width:44px; height:44px; border-radius:50%; background:var(--rose);
+    display:flex; align-items:center; justify-content:center; font-size:1.2rem; margin-bottom:18px;
+  }
+  .feature h3{ font-size:1.15rem; font-weight:600; margin-bottom:10px; }
+  .feature p{ font-size:0.92rem; color:rgba(251,243,233,0.7); line-height:1.55; }
+
+  /* TESTIMONIALS */
+  .quote-row{ display:grid; grid-template-columns:repeat(3,1fr); gap:20px; }
+  @media (max-width:820px){ .quote-row{ grid-template-columns:1fr; } }
+  .quote{
+    background:var(--cream); color:var(--ink); border-radius:20px; padding:26px;
+  }
+  .quote p{ font-size:0.95rem; line-height:1.6; }
+  .quote .who{ margin-top:16px; font-weight:800; font-size:0.85rem; color:var(--rose); }
+
+  /* PRICING */
+  .price-card{
+    background:linear-gradient(155deg, #3A0F1D, #200710);
+    border:1px solid var(--rose); border-radius:26px; padding:44px;
+    max-width:520px; margin:0 auto; text-align:center; position:relative; overflow:hidden;
+  }
+  .price-card::after{
+    content:"7 DIN GUARANTEE"; position:absolute; top:20px; right:-46px;
+    background:var(--gold); color:var(--wine-deep); font-weight:800; font-size:0.7rem;
+    padding:6px 50px; transform:rotate(35deg); letter-spacing:1px;
+  }
+  .price-card .tagline{ color:var(--rose-soft); font-weight:700; font-size:0.85rem; text-transform:uppercase; letter-spacing:1px; }
+  .price-card .amount{ font-family:'Fraunces', serif; font-size:3.4rem; margin:16px 0 6px; }
+  .price-card .amount span{ font-size:1.1rem; color:rgba(251,243,233,0.5); text-decoration:line-through; margin-left:10px; font-family:'Manrope',sans-serif; }
+  .price-card ul{ list-style:none; text-align:left; margin:26px 0; display:flex; flex-direction:column; gap:12px; }
+  .price-card li{ font-size:0.92rem; display:flex; gap:10px; align-items:flex-start; }
+  .price-card li::before{ content:"✓"; color:var(--gold); font-weight:800; }
+  .price-card .btn-primary{ width:100%; }
+  .price-card .fine{ margin-top:16px; font-size:0.78rem; color:rgba(251,243,233,0.5); }
+
+  /* FAQ */
+  .faq-item{ border-bottom:1px solid var(--line); padding:20px 0; }
+  .faq-q{ display:flex; justify-content:space-between; align-items:center; cursor:pointer; font-weight:700; font-size:1rem; }
+  .faq-a{ max-height:0; overflow:hidden; transition:max-height 0.35s ease; font-size:0.9rem; color:rgba(251,243,233,0.72); line-height:1.6; }
+  .faq-a p{ padding-top:12px; }
+  .faq-item.open .faq-a{ max-height:200px; }
+  .faq-item .plus{ transition:transform 0.3s ease; color:var(--rose-soft); font-size:1.3rem; }
+  .faq-item.open .plus{ transform:rotate(45deg); }
+
+  /* FOOTER CTA */
+  .final-cta{
+    text-align:center; padding:100px 24px;
+    background: radial-gradient(circle at top, rgba(232,92,107,0.18), var(--wine) 60%);
+    border-top:1px solid var(--line);
+  }
+  .final-cta h2{ font-size:clamp(1.8rem,5vw,2.8rem); max-width:600px; margin:0 auto 26px; }
+
+  footer{ text-align:center; padding:30px 24px; font-size:0.78rem; color:rgba(251,243,233,0.4); }
+</style>
+</head>
+<body>
+
+<nav>
+  <div class="wrap">
+    <div class="brand">7 Din Mein <span>Pyaar</span></div>
+    <button class="nav-cta" onclick="document.getElementById('pricing').scrollIntoView({behavior:'smooth'})">Seat Book Karo</button>
+  </div>
+</nav>
+
+<section class="hero">
+  <div class="wrap">
+    <div class="eyebrow">Live Batch · Har Roz Naya Skill</div>
+    <h1>7 Din. Live Classes. <em>Ek Confirm Rishta.</em></h1>
+    <p class="lede">Ye koi theory course nahi hai. Roz raat ko live class, roz ek practical assignment — aur 7th din tak ya to proposal ho chuka hoga, ya tumhe pata hoga exactly kya reh gaya.</p>
+    <div class="hero-actions">
+      <button class="btn-primary" onclick="document.getElementById('pricing').scrollIntoView({behavior:'smooth'})">Batch Join Karo</button>
+      <button class="btn-ghost" onclick="document.getElementById('days').scrollIntoView({behavior:'smooth'})">7 Din Ka Plan Dekho</button>
+    </div>
+    <p class="trust-line">Batch chhota rakha jata hai taaki live doubt-solving ho sake.</p>
+  </div>
+</section>
+
+<div class="stats">
+  <div class="wrap">
+    <div class="stat"><b>7</b><span>Live Sessions</span></div>
+    <div class="stat"><b>1:1</b><span>Chat Review</span></div>
+    <div class="stat"><b>Daily</b><span>Practical Task</span></div>
+    <div class="stat"><b>Har Batch</b><span>Limited Seats</span></div>
+  </div>
+</div>
+
+<section class="section" id="days">
+  <div class="wrap">
+    <div class="section-head">
+      <div class="tag">The Roadmap</div>
+      <h2>Din-ba-din, exactly kya hoga</h2>
+      <p>Har din ek chhota, practical kaam — baaton se lekar plans tak — jisse confidence aur connection dono real feel ho, dikhawa nahi.</p>
+    </div>
+    <div class="day-strip">
+      <div class="day-card"><div><span class="num">01</span><div class="label">Pehli Baat</div></div><div class="desc">Confidence se conversation start karna, bina awkward hue.</div></div>
+      <div class="day-card"><div><span class="num">02</span><div class="label">Sunna, Samajhna</div></div><div class="desc">Real interest dikhana — questions jo genuinely connect karte hain.</div></div>
+      <div class="day-card"><div><span class="num">03</span><div class="label">Halka Flirt</div></div><div class="desc">Playful banter, bina overboard gaye.</div></div>
+      <div class="day-card"><div><span class="num">04</span><div class="label">Pehla Plan</div></div><div class="desc">Ek chhota hangout ya call suggest karna — sahi tareeke se.</div></div>
+      <div class="day-card"><div><span class="num">05</span><div class="label">Signals Padhna</div></div><div class="desc">Unka interest samajhna, apna next move decide karna.</div></div>
+      <div class="day-card"><div><span class="num">06</span><div class="label">Feelings Bolna</div></div><div class="desc">Apni baat clearly, bina pressure ke, rakhna.</div></div>
+      <div class="day-card"><div><span class="num">07</span><div class="label">The Ask</div></div><div class="desc">Confirm karne ka sahi moment aur sahi tareeka.</div></div>
+    </div>
+  </div>
+</section>
+
+<section class="section" style="padding-top:0;">
+  <div class="wrap">
+    <div class="section-head">
+      <div class="tag">Kyun Ye Course</div>
+      <h2>Sirf tips nahi, live practice</h2>
+    </div>
+    <div class="grid3">
+      <div class="feature">
+        <div class="ico">👥</div>
+        <h3>Live Har Din</h3>
+        <p>Roz raat live class — jo miss ho jaye uski recording turant mil jaati hai.</p>
+      </div>
+      <div class="feature">
+        <div class="ico">💬</div>
+        <h3>Real Chat Review</h3>
+        <p>Apni actual conversation share karo, instructor sudharav bataye — real time mein.</p>
+      </div>
+      <div class="feature">
+        <div class="ico">🎯</div>
+        <h3>Daily Task</h3>
+        <p>Har din ek chhota kaam karna hota hai — theory nahi, real practice.</p>
+      </div>
+    </div>
+  </div>
+</section>
+
+<section class="section" style="padding-top:0;">
+  <div class="wrap">
+    <div class="section-head">
+      <div class="tag">Pichhle Batch Se</div>
+      <h2>Logo ne kya kaha</h2>
+    </div>
+    <div class="quote-row">
+      <div class="quote"><p>"Day 4 tak hi maine plan bana liya tha jo pehle 3 mahine se soch raha tha."</p><div class="who">— Rohit, Batch 12</div></div>
+      <div class="quote"><p>"Chat review sabse useful tha, apni galti khud dikh gayi."</p><div class="who">— Priya, Batch 14</div></div>
+      <div class="quote"><p>"Live class ka pressure hi mujhe consistent rakhta tha, roz kuch naya try karti thi."</p><div class="who">— Ananya, Batch 15</div></div>
+    </div>
+  </div>
+</section>
+
+<section class="section" id="pricing" style="padding-top:0;">
+  <div class="wrap">
+    <div class="section-head" style="margin:0 auto 52px; text-align:center;">
+      <div class="tag">Seat Book Karo</div>
+      <h2>Ek Batch, Poore 7 Din</h2>
+    </div>
+    <div class="price-card">
+      <div class="tagline">Live Batch Access</div>
+      <div class="amount">₹1,499 <span>₹3,999</span></div>
+      <ul>
+        <li>7 live sessions + recordings</li>
+        <li>Daily practical task + review</li>
+        <li>1:1 chat/conversation feedback</li>
+        <li>Private batch group access</li>
+      </ul>
+      <button class="btn-primary">Abhi Seat Book Karo</button>
+      <p class="fine">Seats limited hain, har batch chhota rakha jaata hai.</p>
+    </div>
+  </div>
+</section>
+
+<section class="section" style="padding-top:0; max-width:760px; margin:0 auto;">
+  <div class="wrap" style="padding:0;">
+    <div class="section-head">
+      <div class="tag">Sawaal Jawaab</div>
+      <h2>Common Sawaal</h2>
+    </div>
+    <div class="faq-item">
+      <div class="faq-q">Kya result guaranteed hai? <span class="plus">+</span></div>
+      <div class="faq-a"><p>7 din ka structure aur daily practice guarantee karta hai ki tum sahi steps le rahe ho — result do logo ke beech ki chemistry par bhi depend karta hai.</p></div>
+    </div>
+    <div class="faq-item">
+      <div class="faq-q">Agar live class miss ho jaye? <span class="plus">+</span></div>
+      <div class="faq-a"><p>Recording turant available hoti hai, aur agle din ke live session mein doubt clear kar sakte ho.</p></div>
+    </div>
+    <div class="faq-item">
+      <div class="faq-q">Chat review kaise hota hai? <span class="plus">+</span></div>
+      <div class="faq-a"><p>Apni conversation ka screenshot private group mein share karo, instructor specific suggestions deta hai.</p></div>
+    </div>
+    <div class="faq-item">
+      <div class="faq-q">Refund milta hai? <span class="plus">+</span></div>
+      <div class="faq-a"><p>Pehle 2 din ke andar agar course sahi nahi laga, poora refund milta hai.</p></div>
+    </div>
+  </div>
+</section>
+
+<div class="final-cta">
+  <h2>7 din baad, situation clear hogi.</h2>
+  <button class="btn-primary" onclick="document.getElementById('pricing').scrollIntoView({behavior:'smooth'})">Batch Join Karo</button>
+</div>
+
+<footer>© 2026 7 Din Mein Pyaar — Ye ek sample course landing page hai.</footer>
+
+<script>
+  // FAQ accordion
+  document.querySelectorAll('.faq-item').forEach(item=>{
+    item.querySelector('.faq-q').addEventListener('click', ()=>{
+      item.classList.toggle('open');
+    });
+  });
+
+  // Day card reveal on scroll
+  const cards = document.querySelectorAll('.day-card');
+  const obs = new IntersectionObserver((entries)=>{
+    entries.forEach((e,i)=>{
+      if(e.isIntersecting){
+        setTimeout(()=> e.target.classList.add('in'), i*80);
+        obs.unobserve(e.target);
+      }
+    });
+  }, {threshold:0.15});
+  cards.forEach(c=>obs.observe(c));
+</script>
+
+</body>
+</html>
